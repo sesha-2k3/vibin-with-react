@@ -27,3 +27,15 @@ The options that I have:
 5. Onion Architecture:
     - Business logic in the center, with dependencies pointing inwards.
     - Presentation -> Application -> Domain -> Infrastructure.
+
+The architectural approach and evolution that I am going to follow is:
+(Resources: [Layered monolith](https://microservices.io/articles/draftZZZ/monolith-patterns/layered-monolith.html))
+
+```mermaid
+Architectural evolution:
+    A[Layered Monolith] --> B[Modular Monolith]
+    B --> C[Domain-Oriented Architecture]
+    C --> D[Selective Microservices (if needed)]
+```
+
+Hence, I will start with a layered monolith architecture and gradually evolve it into a modular monolith architecture as the project grows and scales. 
