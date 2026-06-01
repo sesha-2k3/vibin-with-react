@@ -129,3 +129,44 @@ liftloop/
 │   └── package.json
 │
 └── docker-compose.yml
+
+```mermaid
+flowchart TD
+    React["React\nVite · TanStack"]
+
+    subgraph PRES["Presentation — Strategy (role-based access)"]
+        direction LR
+        Routes
+        Schemas
+        Middleware
+    end
+
+    subgraph APP["Application — Service layer · Factory"]
+        direction LR
+        Services["Services (5)"]
+        Factories
+        UseCaseLogic["Use-case logic"]
+    end
+
+    subgraph DOM["Domain — Pure Python · zero external deps"]
+        direction LR
+        Entities
+        Interfaces["Interfaces / contracts"]
+    end
+
+    subgraph INFRA["Infrastructure — Repository · Singleton"]
+        direction LR
+        Repositories
+        ORMModels["ORM models"]
+        SessionAlembic["Session · Alembic"]
+    end
+
+    PostgreSQL[("PostgreSQL\nDocker · Alembic")]
+
+    React         -->|"REST / JWT"| PRES
+    PRES          -->              APP
+    APP           -->              DOM
+    DOM           -->              INFRA
+    INFRA         -.->|"impl. ↑"| DOM
+    INFRA         -->              PostgreSQL
+```
