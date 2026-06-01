@@ -33,7 +33,8 @@ swe-fundamentals/
 │   ├── patterns/
 │   │   ├── factory_example.py
 │   │   ├── strategy_example.py
-│   │   └── observer_example.py
+│   │   ├── observer_example.py
+│   │   └── strategy_example_functional.py
 │   └── refactor_log.md
 ├── day-02-backend-apis/
 │   ├── notes.md
