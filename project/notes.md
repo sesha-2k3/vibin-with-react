@@ -45,6 +45,7 @@ Hence, I will start with a layered monolith architecture and gradually evolve it
 
 (A rough overview of the directory structure, might change later as per requirement)
 
+```
 liftloop/
 │
 ├── backend/
@@ -129,6 +130,7 @@ liftloop/
 │   └── package.json
 │
 └── docker-compose.yml
+```
 
 ```mermaid
 flowchart TD
