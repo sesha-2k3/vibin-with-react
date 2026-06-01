@@ -778,7 +778,9 @@
     processor.pay(order)
     ```
 
-
-
+(A note on how to choose the patterns, and when to use which pattern)
+- If object creation varies or is complex, use the Factory pattern.
+- If the behaviour of an object varies at runtime, use the Strategy pattern.
+- If action is being encapsulated, use the Command pattern.
 
 ## 
