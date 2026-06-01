@@ -779,8 +779,9 @@
     ```
 
 (A note on how to choose the patterns, and when to use which pattern)
-- If object creation varies or is complex, use the Factory pattern.
-- If the behaviour of an object varies at runtime, use the Strategy pattern.
-- If action is being encapsulated, use the Command pattern.
+- If object creation varies or is complex, use the Factory pattern. (Used to decouple the creation of objects from the code that uses them)
+- If the behaviour of an object varies at runtime, use the Strategy pattern. (Can also be used to terminate complex conditional logic, like if/else, switch case)
+- If you want to separate the invoker from the receiver, use the Command pattern. (Can also be used to terminate complex conditional logic, like if/else, switch case)
+- If you want only one instance of a class, use the Singleton pattern.
 
 ## 
