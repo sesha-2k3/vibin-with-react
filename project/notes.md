@@ -29,6 +29,7 @@ The options that I have:
     - Presentation -> Application -> Domain -> Infrastructure.
 
 The architectural approach and evolution that I am going to follow is:
+
 (Resources: [Layered monolith](https://microservices.io/articles/draftZZZ/monolith-patterns/layered-monolith.html))
 
 ```mermaid
@@ -39,3 +40,92 @@ graph TD
 ```
 
 Hence, I will start with a layered monolith architecture and gradually evolve it into a modular monolith architecture as the project grows and scales.
+
+## LiftLoop architecture (Layered Monolith Approach):
+
+(A rough overview of the directory structure, might change later as per requirement)
+
+fitness_tracker/
+│
+├── backend/
+│   ├── domain/
+│   │   ├── entities/
+│   │   │   ├── user.py          # User dataclass, Role enum
+│   │   │   ├── workout.py       # WorkoutPlan, WorkoutEntry
+│   │   │   └── diet.py          # DietPlan, DietEntry
+│   │   └── interfaces/
+│   │       ├── repositories.py  # IUserRepo, IWorkoutRepo, IDietRepo (abstractions)
+│   │       └── services.py      # IAuthService, IWorkoutService, etc. (abstractions)
+│   │
+│   ├── application/
+│   │   ├── services/
+│   │   │   ├── auth_service.py
+│   │   │   ├── client_service.py
+│   │   │   ├── admin_service.py
+│   │   │   ├── workout_service.py
+│   │   │   └── diet_service.py
+│   │   └── factories/
+│   │       ├── workout_factory.py
+│   │       └── diet_factory.py
+│   │
+│   ├── infrastructure/
+│   │   ├── db/
+│   │   │   ├── models.py        # SQLAlchemy ORM models (NOT domain entities)
+│   │   │   ├── session.py       # Async session singleton
+│   │   │   └── migrations/      # Alembic versions/
+│   │   └── repositories/
+│   │       ├── user_repository.py
+│   │       ├── workout_repository.py
+│   │       └── diet_repository.py
+│   │
+│   ├── presentation/
+│   │   ├── api/
+│   │   │   ├── routes/
+│   │   │   │   ├── auth.py
+│   │   │   │   ├── client.py
+│   │   │   │   └── admin.py
+│   │   │   ├── schemas/
+│   │   │   │   ├── workout_schema.py
+│   │   │   │   └── diet_schema.py
+│   │   │   └── dependencies.py  # FastAPI Depends() wiring
+│   │   └── middleware/
+│   │       ├── auth_guard.py    # JWT decode + role check
+│   │       └── cors.py
+│   │
+│   ├── core/
+│   │   ├── config.py            # pydantic-settings (reads env vars.)
+│   │   ├── security.py          # JWT encode/decode
+│   │   └── exceptions.py        # Custom exception hierarchy
+│   │
+│   ├── tests/
+│   │   ├── unit/                # Services and factories, no DB
+│   │   └── integration/         # Routes with test DB
+│   │
+│   ├── main.py                  # FastAPI app + router registration
+│   ├── alembic.ini
+│   └── pyproject.toml
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── table/
+│   │   │   │   ├── FitnessTable.tsx   # Facade component
+│   │   │   │   ├── types.ts           # FitnessTableProps (your API)
+│   │   │   │   └── _tanstack.tsx      # TanStack wiring (private, never imported elsewhere)
+│   │   │   └── ui/                    # Shared UI (Button, Badge, etc.)
+│   │   ├── pages/
+│   │   │   ├── Login.tsx
+│   │   │   ├── client/
+│   │   │   │   ├── Dashboard.tsx
+│   │   │   │   ├── WorkoutView.tsx    # uses FitnessTable
+│   │   │   │   └── DietView.tsx       # uses FitnessTable
+│   │   │   └── admin/
+│   │   │       ├── Dashboard.tsx
+│   │   │       └── ClientEditor.tsx
+│   │   ├── services/
+│   │   │   ├── api.ts                 # Axios instance, JWT interceptors
+│   │   │   └── auth.ts
+│   │   └── main.tsx
+│   └── package.json
+│
+└── docker-compose.yml
