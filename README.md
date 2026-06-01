@@ -35,7 +35,7 @@ swe-fundamentals/
 │   │   ├── strategy_example.py
 │   │   ├── observer_example.py
 │   │   └── strategy_example_functional.py
-│   └── refactor_log.md
+│   └── project_architecture.md
 ├── day-02-backend-apis/
 │   ├── notes.md
 │   ├── fittrack-api/
