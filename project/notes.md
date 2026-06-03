@@ -172,3 +172,8 @@ flowchart TD
     INFRA         -.->|"impl. ↑"| DOM
     INFRA         -->              PostgreSQL
 ```
+
+
+#### Database notes:
+- Usage of UUID's instead of auto increment integers.
+- 
