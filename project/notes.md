@@ -175,5 +175,6 @@ flowchart TD
 
 
 #### Database notes:
+(Resource: [Database Design Patterns: The Complete Developer’s Guide to Modern Data Architecture](https://medium.com/@artemkhrenov/database-design-patterns-the-complete-developers-guide-to-modern-data-architecture-c4e891875001))
 - Usage of UUID's instead of auto increment integers.
 - 
